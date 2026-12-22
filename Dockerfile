@@ -8,7 +8,7 @@
 # ---- build the React UI ----------------------------------------------------
 # The output is static files, so build it natively even for an arm64 image
 # rather than running npm under emulation.
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 AS ui
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS ui
 
 WORKDIR /ui
 # .npmrc turns off install scripts, so no package runs code during npm ci.
@@ -22,7 +22,7 @@ RUN npm run build
 # image installs exactly what CI tested and doesn't need uv itself. uv comes
 # from PyPI, hash-checked and wheels only (see tools/uv/requirements.txt for
 # why not the uv image).
-FROM --platform=$BUILDPLATFORM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 AS lock
+FROM --platform=$BUILDPLATFORM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS lock
 
 COPY tools/uv/requirements.txt /tmp/uv-requirements.txt
 RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r /tmp/uv-requirements.txt
@@ -32,7 +32,7 @@ RUN uv export --frozen --no-emit-project --no-dev -o /requirements.txt
 # ---- runtime ---------------------------------------------------------------
 # No browser here: the Skyward client is plain HTTP (httpx). Playwright is a
 # dev-only tool for studying the site.
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
