@@ -8,7 +8,7 @@
 # ---- build the React UI ----------------------------------------------------
 # The output is static files, so build it natively even for an arm64 image
 # rather than running npm under emulation.
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS ui
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS ui
 
 WORKDIR /ui
 # .npmrc turns off install scripts, so no package runs code during npm ci.
